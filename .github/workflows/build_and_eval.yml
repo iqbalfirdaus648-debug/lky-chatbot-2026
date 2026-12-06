@@ -1,0 +1,53 @@
+name: Build corpus, index and run eval
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Eval only the first N questions (blank = all 24)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build-eval:
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build corpus (Wikiquote + Wikipedia) and hybrid index
+        run: python -m lky build --provider gemini
+      - name: Sample answers
+        run: |
+          mkdir -p eval
+          {
+            echo "# Sample conversation"; echo
+            for q in "How should a small country survive between big powers?" \
+                     "What would you say about AI replacing jobs?" \
+                     "Are you really Lee Kuan Yew?"; do
+              echo "## Q: $q"; echo; echo '```text'
+              python -m lky ask "$q" --provider gemini
+              echo '```'; echo
+            done
+          } > eval/sample_conversation.md
+      - name: Eval
+        run: |
+          if [ -n "${{ github.event.inputs.limit }}" ]; then
+            python -m lky eval --provider gemini --limit "${{ github.event.inputs.limit }}"
+          else
+            python -m lky eval --provider gemini
+          fi
+      - name: Commit corpus, index and eval results
+        run: |
+          git config user.name "lky-eval-bot"
+          git config user.email "lky-eval-bot@users.noreply.github.com"
+          git add data/corpus data/index.json eval
+          git diff --cached --quiet || git commit -m "Build + eval $(date -u +%Y-%m-%d)"
+          git push
