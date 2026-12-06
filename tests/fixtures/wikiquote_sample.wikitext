@@ -1,0 +1,30 @@
+<!-- SYNTHETIC TEST DATA. Mimics the structure of the Wikiquote page so the parser can be tested
+     offline. These are NOT real quotations and must never be shown as his words. -->
+{{Wikipedia}}
+[[File:Example.jpg|thumb|caption]]
+'''[[w:Lee Kuan Yew|Lee Kuan Yew]]''' (1923–2015) was the first Prime Minister of Singapore.
+
+== Quotes ==
+=== 1960s ===
+* TEST QUOTE ONE: a small country must stay relevant to the big powers, otherwise nobody will care whether it survives.
+** Synthetic test source 1, speech to students, 1966.
+* TEST QUOTE TWO: we had no natural resources, so we had to make our people the resource through education and discipline.<ref>Synthetic reference</ref>
+** Synthetic test source 2, {{w|National Day Rally}} address, 1968.
+* Too short.
+=== 1990s ===
+* TEST QUOTE THREE: I am not interested in theories; I am interested in what works, in results that people can see in their homes and wages.
+*: Synthetic test source 3, interview, 1994.
+* TEST QUOTE FOUR: China's rise will change the balance in Asia, and America's presence is what keeps the region stable for small countries like ours.
+** Synthetic test source 4, [https://example.com lecture] in 1999.
+* TEST QUOTE FIVE: Corruption must be stopped at the top first; if ministers are clean, the civil service will follow, and people will trust the [[government|state]].
+** Synthetic test source 5, parliament, 1996.
+
+== Disputed ==
+* TEST DISPUTED: this sentence is attributed to him but unsourced and must be excluded from the corpus.
+
+== Quotes about Lee Kuan Yew ==
+* TEST ABOUT: this is somebody else talking about him and must be excluded from his words.
+** Somebody else, 2015.
+
+== External links ==
+* [https://example.com Official site]

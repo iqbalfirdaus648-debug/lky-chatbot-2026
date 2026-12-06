@@ -1,0 +1,7 @@
+SYNTHETIC TEST BIOGRAPHY. Not real text; used only to test the Wikipedia extract parser offline. The subject of this test biography was a prime minister of a small island state for three decades and is described here in the third person with enough words to form a chunk for indexing purposes in the unit tests of this project.
+
+== Early life ==
+In this synthetic test section the subject studied law abroad and returned home to work as a lawyer for trade unions, which is the kind of third person biographical fact that the biography source type is meant to hold for answering factual questions about dates and offices in the tests.
+
+== References ==
+This section must be skipped by the parser because references are not content and should never end up as chunks in the index used by the chatbot.
